@@ -339,7 +339,7 @@ newsletterForm?.addEventListener("submit", (e) => {
 });
 
 // ===== GSAP SCROLL ANIMATIONS =====
-if (window.gsap) {
+if (window.gsap && window.ScrollTrigger) {
   gsap.registerPlugin(ScrollTrigger);
   gsap.to(".hero-title .reveal, .hero-tag.reveal", {
     opacity: 1, y: 0, duration: 1, stagger: 0.15, delay: 1.2, ease: "power3.out"
