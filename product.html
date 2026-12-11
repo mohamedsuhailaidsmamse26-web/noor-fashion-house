@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Product | NOOR FASHION HOUSE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.pd-wrap{padding:120px 20px 80px;max-width:1200px;margin:0 auto;}
+.pd-grid{display:grid;grid-template-columns:1fr;gap:30px;}
+.pd-main-img{aspect-ratio:3/4;background:#0d0d12;overflow:hidden;position:relative;border:1px solid var(--line);}
+.pd-main-img img{height:100%;transition:opacity .3s;}
+.pd-thumbs{display:flex;gap:10px;margin-top:10px;}
+.pd-thumbs img{width:60px;height:78px;border:1px solid var(--line);cursor:pointer;opacity:.6;}
+.pd-thumbs img.active{opacity:1;border-color:var(--cyan);}
+.pd-tag{font-size:12px;letter-spacing:2px;color:var(--pink);margin-bottom:10px;}
+.pd-title{font-family:var(--font-display);font-size:clamp(22px,5vw,32px);font-weight:900;margin-bottom:10px;text-transform:uppercase;text-shadow:0 0 20px rgba(0,240,255,0.25);}
+.pd-price{font-size:20px;margin-bottom:24px;display:flex;gap:10px;color:var(--ivory);}
+.pd-price .old{text-decoration:line-through;color:var(--gray);}
+.pd-price .sale{color:var(--cyan);}
+.pd-section-label{font-size:12px;letter-spacing:2px;color:var(--gray);margin:24px 0 10px;text-transform:uppercase;}
+.pd-swatches{display:flex;gap:10px;}
+.pd-swatch{width:34px;height:34px;border-radius:50%;border:2px solid transparent;cursor:pointer;}
+.pd-swatch.active{border-color:var(--cyan);box-shadow:0 0 10px var(--cyan);}
+.pd-sizes{display:flex;gap:8px;flex-wrap:wrap;}
+.pd-size-btn{border:1px solid var(--line);padding:9px 16px;font-size:13px;cursor:pointer;}
+.pd-size-btn.active{background:var(--pink);border-color:var(--pink);color:var(--black);box-shadow:0 0 12px var(--pink);}
+.size-guide-link{font-size:12px;color:var(--cyan);text-decoration:underline;margin-left:10px;cursor:pointer;}
+.pd-qty{display:flex;align-items:center;gap:16px;border:1px solid var(--line);width:fit-content;padding:8px 16px;}
+.pd-qty button{font-size:16px;}
+.pd-actions{display:flex;gap:12px;margin-top:30px;}
+.pd-actions .btn-outline{flex:1;text-align:center;}
+.pd-wish-circle{width:48px;height:48px;border:1px solid var(--line);border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none;}
+.pd-wish-circle svg{width:18px;height:18px;fill:none;stroke:var(--ivory);stroke-width:1.5;}
+.pd-wish-circle.active svg{fill:var(--pink);stroke:var(--pink);}
+.pd-desc{color:var(--gray);line-height:1.8;margin-top:10px;}
+.pd-added-msg{margin-top:14px;font-size:13px;color:var(--cyan);min-height:18px;}
+.size-guide-modal{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:400;display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:.3s;padding:20px;}
+.size-guide-modal.open{opacity:1;visibility:visible;}
+.size-guide-box{background:#0d0d12;border:1px solid var(--line);padding:30px;max-width:420px;width:100%;}
+.size-guide-box table{width:100%;border-collapse:collapse;margin-top:16px;font-size:13px;}
+.size-guide-box td,.size-guide-box th{padding:8px;border-bottom:1px solid var(--line);text-align:left;}
+.size-guide-close{float:right;font-size:22px;cursor:pointer;color:var(--pink);}
+@media(min-width:768px){ .pd-grid{grid-template-columns:1fr 1fr;} }
+</style>
+</head>
+<body>
+
+<div class="loader" id="loader">
+  <canvas id="loaderParticles"></canvas>
+  <div class="loader-inner">
+    <div class="loader-logo-wrap">
+      <span class="loader-logo-letter" style="--i:0">N</span>
+      <span class="loader-logo-letter" style="--i:1">O</span>
+      <span class="loader-logo-letter" style="--i:2">O</span>
+      <span class="loader-logo-letter" style="--i:3">R</span>
+    </div>
+    <div class="loader-sub">FASHION HOUSE</div>
+    <div class="loader-bar"><div class="loader-fill" id="loaderFill"></div></div>
+    <div class="loader-percent" id="loaderPercent">0%</div>
+  </div>
+  <div class="loader-wipe" id="loaderWipe"></div>
+</div>
+
+<header class="navbar" id="navbar">
+  <button class="nav-icon" id="menuBtn"><span></span><span></span><span></span></button>
+  <a href="index.html" class="nav-logo">NOOR <span>FASHION HOUSE</span></a>
+  <div class="nav-icons">
+    <button class="nav-icon" id="searchBtn"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></button>
+    <button class="nav-icon" id="wishlistBtn"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.2C.5 8.3 2.3 5 6 5c2.1 0 3.6 1.1 6 3.4C14.4 6.1 15.9 5 18 5c3.7 0 5.5 3.3 4 6.8C19.5 16.4 12 21 12 21z"/></svg><span class="badge" id="wishBadge">0</span></button>
+    <button class="nav-icon" id="cartBtn"><svg viewBox="0 0 24 24"><path d="M6 6h15l-1.5 9h-12z"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span class="badge" id="cartBadge">0</span></button>
+  </div>
+</header>
+
+<nav class="side-menu" id="sideMenu">
+  <button class="close-menu" id="closeMenu">&times;</button>
+  <ul>
+    <li><a href="collection.html?cat=women">Women's Fashion</a></li>
+    <li><a href="collection.html?cat=men">Men's Fashion</a></li>
+    <li><a href="collection.html?cat=kids">Kids' Fashion</a></li>
+    <li><a href="collection.html?cat=new">New Arrivals</a></li>
+    <li><a href="collection.html?cat=trending">Trending</a></li>
+    <li><a href="collection.html?cat=luxury">Luxury Collection</a></li>
+    <li><a href="collection.html?cat=sale" class="sale">Sale</a></li>
+  </ul>
+</nav>
+<div class="overlay" id="overlay"></div>
+
+<div class="search-panel" id="searchPanel">
+  <input type="text" id="searchInput" placeholder="Search for products, collections...">
+  <div id="searchResults" class="search-results"></div>
+</div>
+
+<div class="pd-wrap">
+  <div class="pd-grid">
+    <div>
+      <div class="pd-main-img"><img id="mainImg" src="" alt=""></div>
+      <div class="pd-thumbs" id="thumbRow"></div>
+    </div>
+    <div>
+      <p class="pd-tag" id="pdTag">NOOR FASHION HOUSE</p>
+      <h1 class="pd-title" id="pdTitle">Loading...</h1>
+      <div class="pd-price" id="pdPrice"></div>
+
+      <p class="pd-section-label">COLOUR: <span id="colorName"></span></p>
+      <div class="pd-swatches" id="colorSwatches"></div>
+
+      <p class="pd-section-label">SIZE <span class="size-guide-link" id="openSizeGuide">Size Guide</span></p>
+      <div class="pd-sizes" id="sizeButtons"></div>
+
+      <p class="pd-section-label">QUANTITY</p>
+      <div class="pd-qty">
+        <button id="qtyMinus">-</button>
+        <span id="qtyVal">1</span>
+        <button id="qtyPlus">+</button>
+      </div>
+
+      <div class="pd-actions">
+        <button class="btn-outline" id="addToCartBtn">ADD TO CART</button>
+        <div class="pd-wish-circle" id="pdWishBtn">
+          <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.2C.5 8.3 2.3 5 6 5c2.1 0 3.6 1.1 6 3.4C14.4 6.1 15.9 5 18 5c3.7 0 5.5 3.3 4 6.8C19.5 16.4 12 21 12 21z"/></svg>
+        </div>
+      </div>
+      <p class="pd-added-msg" id="addedMsg"></p>
+
+      <p class="pd-section-label">DESCRIPTION</p>
+      <p class="pd-desc" id="pdDesc"></p>
+
+      <p class="pd-section-label">FABRIC & CARE</p>
+      <p class="pd-desc" id="pdFabric"></p>
+    </div>
+  </div>
+</div>
+
+<section class="product-rail">
+  <div class="rail-head"><h2 class="section-title">You May Also Like</h2></div>
+  <div class="rail-track" id="relatedTrack"></div>
+</section>
+
+<footer class="footer">
+  <div class="footer-top">
+    <div class="footer-brand"><h3>NOOR FASHION HOUSE</h3><p>Premium international fashion, delivered worldwide.</p></div>
+    <div class="footer-col"><h4>Shop</h4><a href="collection.html?cat=women">Women</a><a href="collection.html?cat=men">Men</a><a href="collection.html?cat=kids">Kids</a><a href="collection.html?cat=sale">Sale</a></div>
+    <div class="footer-col"><h4>Help</h4><a href="#">Size Guide</a><a href="#">Shipping & Returns</a><a href="#">Contact Us</a></div>
+    <div class="footer-col"><h4>The House</h4><a href="#">Our Story</a><a href="#">Sustainability</a><a href="#">Careers</a></div>
+  </div>
+  <div class="footer-bottom"><span>&copy; 2026 NOOR FASHION HOUSE. All Rights Reserved.</span></div>
+</footer>
+
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-head"><h3>Your Bag</h3><button id="closeCart">&times;</button></div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-foot">
+    <div class="cart-total"><span>Subtotal</span><span id="cartTotal">₹0</span></div>
+    <a href="cart.html" class="btn-outline full">VIEW BAG & CHECKOUT</a>
+  </div>
+</div>
+
+<div class="size-guide-modal" id="sizeGuideModal">
+  <div class="size-guide-box">
+    <span class="size-guide-close" id="closeSizeGuide">&times;</span>
+    <h3 style="font-family:var(--font-display);font-size:18px;text-transform:uppercase;">Size Guide</h3>
+    <table>
+      <tr><th>Size</th><th>Bust/Chest (in)</th><th>Waist (in)</th></tr>
+      <tr><td>XS / 38</td><td>32-33</td><td>24-25</td></tr>
+      <tr><td>S / 40</td><td>34-35</td><td>26-27</td></tr>
+      <tr><td>M / 42</td><td>36-37</td><td>28-29</td></tr>
+      <tr><td>L / 44</td><td>38-40</td><td>30-32</td></tr>
+      <tr><td>XL / 46</td><td>41-43</td><td>33-35</td></tr>
+    </table>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="products.js"></script>
+<script src="script.js"></script>
+<script src="product-detail.js"></script>
+</body>
+</html>
